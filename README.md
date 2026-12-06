@@ -1,10 +1,10 @@
 # HimalayaIQ — Smart Nepal Trek Finder
 
-A local Python/Streamlit application for exploring Nepal's trekking routes, comparing preference compatibility, saving favorites and planning approximate costs. Final development lives on `feature/final-development`; `main` retains Deliverable 2.
+A local Python/Streamlit application for exploring Nepal's trekking routes, comparing preference compatibility, saving favorites and planning approximate costs. The approved final application is on `main`. The `feature/final-development` branch and separate `HimalayaIQ-Final` worktree remain available as a backup. Deliverable 2 is preserved in Git history at `79c0344` and in `docs/deliverable-2-status.md`.
 
 ## Run on Windows
 
-Use Python 3.13 (verified with 3.13.7). Open PowerShell in `HimalayaIQ-Final` for the review build (the existing `HimalayaIQ` worktree still holds Deliverable 2 on `main`):
+Use Python 3.13 (verified with 3.13.7). Open PowerShell in the `HimalayaIQ` repository worktree on `main`:
 
 ```powershell
 python -m venv .venv
@@ -114,17 +114,17 @@ If weather fails, check internet access and retry; offline features still work. 
 
 ## Scope and remaining limitations
 
-This is a reviewable local final-development build, not a booking service. Prices are approximate single-operator references; no live quotation or group-size pricing engine is included. Landmark charts are not GPS route profiles. Weather remains settlement-level. Budgets require user estimates. Full assistive-technology and real-device testing remains broader than the automated suite. Favorites belong to the server installation and are shared by all its visitors, with no user isolation.
+This is the approved final application, not a booking service. Prices are approximate single-operator references; no live quotation or group-size pricing engine is included. Landmark charts are not GPS route profiles. Weather remains settlement-level. Budgets require user estimates. Full assistive-technology and real-device testing remains broader than the automated suite. Favorites belong to the server installation and are shared by all its visitors, with no user isolation.
 
-Future improvements: independent route-source cross-checks, richer licensed photo choices, group-size-aware costing, more route-specific verified forecast points, and optional saved budget scenarios. No authentication, ML or itinerary generator is included. Community Cloud preparation is complete; actual deployment awaits review and merge approval.
+Future improvements: independent route-source cross-checks, richer licensed photo choices, group-size-aware costing, more route-specific verified forecast points, and optional saved budget scenarios. No authentication, ML or itinerary generator is included. Community Cloud preparation is complete; actual deployment is the next step and has not yet been verified.
 
 The [Deliverable 1 proposal](docs/deliverable-1-proposal.md), [Deliverable 2 status](docs/deliverable-2-status.md) and original diagrams are preserved unchanged. Academic presentation/submission materials are intentionally left to the project owner.
 
 ## Streamlit Community Cloud deployment
 
-**Status:** prepared, not publicly deployed. Review the feature branch visually before approving its merge into `main`. Do not deploy the current Deliverable 2 `main` expecting this final interface.
+**Status:** approved final application on `main`, prepared for Community Cloud but not publicly deployed. The visual review is complete and the approved application was integrated by fast-forward, preserving commit history.
 
-After the approved merge has been pushed:
+To deploy the final `main` branch:
 
 1. Sign in yourself at https://share.streamlit.io/ and connect/authorize your GitHub account if prompted.
 2. Choose **Create app**, then **Yup, I have an app**.
@@ -148,3 +148,9 @@ The entry point and configuration are at the repository root and `.streamlit/con
 - A temporary fresh source copy rendered successfully and initialized a new six-route SQLite catalog without an existing database. The local environment uses Python 3.13.7 with system packages disabled.
 - Published Linux x86-64 Python 3.13 or universal wheels were verified for each direct pinned runtime dependency. Case-sensitive asset names and tracked-file hygiene were checked. This is **not** a Linux runtime or actual Community Cloud deployment test; the cloud build and public multi-user behavior still require verification after deployment.
 - Recommendation functions, budget calculations, weather client, database/schema, curated dataset and original images are unchanged by this polish pass. Deliverable 1 and Deliverable 2 documents remain preserved.
+
+### Main-branch release verification — December 5, 2026
+
+`main` was fast-forwarded from Deliverable 2 (`79c0344`) to the visually approved application (`0aeb3ad`), followed by a README-only release-status update. No application logic changed during finalization. Both historical deliverable documents remain byte-for-byte unchanged, and the development branch/worktree are retained.
+
+Dependencies were synchronized in the original `HimalayaIQ` worktree. The complete suite passed again: **81 passed in 22.30 seconds**, using Python 3.13.7 in `.venv-verify` with system packages disabled. `pip check` reported no broken requirements. The application launched from the main worktree using `.venv`; both `/` and `/_stcore/health` returned HTTP 200. Streamlit AppTest coverage in the full suite verified application execution and interactions. Public deployment remains unverified; the earlier live-weather and browser results above were not re-run during this Git finalization.
