@@ -5,29 +5,13 @@ import sqlite3
 import streamlit as st
 
 from himalayaiq.catalog import image_credits
+from himalayaiq.presentation import render_branding
 from himalayaiq.database import load_treks
 from himalayaiq.favorites import favorite_ids
 from himalayaiq.ui import explore, favorites_view, compare_view, budget_view, weather_view
 
 st.set_page_config(page_title="HimalayaIQ · Trails of Nepal", page_icon="🏔️", layout="wide")
-st.html("""
-<style>
-.block-container {max-width:1440px;padding-top:2rem;}
-.hero {position:relative;overflow:hidden;border-radius:20px;padding:2.4rem 2.6rem;
-       color:white;background:linear-gradient(115deg,#102e40,#145b66);margin-bottom:1.4rem;
-       border-bottom:5px solid #bd334b;}
-.hero h1 {color:white;font-size:clamp(2.2rem,4vw,3.6rem);margin:0;padding:0;}
-.hero p {color:#e0f0f2;max-width:680px;font-size:1.1rem;position:relative;z-index:1;}
-.eyebrow {letter-spacing:.12em;font-size:.9rem;font-weight:700;color:#a9e3d4;}
-.hero::after {content:"";position:absolute;right:0;bottom:0;width:38%;height:85%;
- background:linear-gradient(150deg,#e9f4f6,#5097a5);opacity:.25;
- clip-path:polygon(0 100%,38% 8%,62% 64%,77% 30%,100% 100%);}
-small {font-size:.85rem;color:#334e5b;} small a {color:#126b64;}
-@media(max-width:700px){.hero{padding:1.5rem}.hero::after{opacity:.12}}
-</style>
-<div class="hero"><div class="eyebrow">NEPAL · FROM FOREST PATHS TO HIGH HIMALAYA</div>
-<h1>HimalayaIQ</h1><p>Find a trail that speaks to you.<br>Six researched journeys. Local perspectives. Clear reasons behind every match.</p></div>
-""")
+render_branding(image_credits())
 try:
     treks=load_treks()
 except (OSError,ValueError,TypeError,sqlite3.Error) as error:

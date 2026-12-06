@@ -4,10 +4,9 @@ A local Python/Streamlit application for exploring Nepal's trekking routes, comp
 
 ## Run on Windows
 
-Use Python 3.13 (verified with 3.13.7). Open PowerShell in this repository:
+Use Python 3.13 (verified with 3.13.7). Open PowerShell in `HimalayaIQ-Final` for the review build (the existing `HimalayaIQ` worktree still holds Deliverable 2 on `main`):
 
 ```powershell
-git switch feature/final-development
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m streamlit run app.py
@@ -25,7 +24,7 @@ Open the printed local URL, normally http://localhost:8501. No activation, execu
 - **Route details:** cultural highlights, route considerations, seasons, sources and selected landmark elevation charts.
 - **Local photographs:** six destination-specific Wikimedia Commons images with visible attribution, stored licenses and fallback behavior for missing/corrupt files.
 
-Input values persist when switching screens within a session. Favorites persist across application restarts. Budget scenarios and preferences are session-only; export a budget CSV to keep its category amounts.
+Input values persist when switching screens within a session. Favorites persist across local application restarts while the SQLite file remains available; cloud persistence is not guaranteed. Budget scenarios and preferences are session-only; export a budget CSV to keep its category amounts.
 
 ## Curated routes and provenance
 
@@ -52,7 +51,7 @@ General extras: international flights, visa, traveler insurance, unlisted city m
 
 ## Photographs and Nepal identity
 
-Mountain blue, forest teal and a restrained crimson accent frame destination photography and accurately labeled regional context. English is primary; no unsupported translations or decorative cultural claims are generated.
+A locally stored Poon Hill panorama, Himalayan blue, forest turquoise, crimson and warm gold frame the interface. The supplied Nepali tagline “हिमालयको यात्रा” accompanies the branding; English remains primary. Responsive navigation, consistently sized cards and uncropped photographs in expanded details preserve readable route context. Photo credits remain visible, including in the hero. No remote fonts or additional imagery dependencies are required.
 
 Images are stored in `assets/treks/`. [Image credits](assets/image-credits.json) record creators, Commons pages, download URLs, licenses, review dates, captions and display cropping. Preserve those credits when redistributing. [Asset notes](assets/README.md) explain per-photo licenses. Photos of optional or higher variants are explicitly captioned; Nepal-side Everest imagery was verified and Tibet-side search results excluded. Each card's image has descriptive alternative text. No external image URL is needed at runtime.
 
@@ -78,7 +77,8 @@ The app initializes `data/himalayaiq.sqlite3` automatically; the data folder mus
 
 | Module | Responsibility |
 |---|---|
-| `app.py` | Entry point, navigation, theme and retained widget state |
+| `app.py` | Entry point, navigation and retained widget state |
+| `presentation.py`, `styles.css` | Accessible photo hero, local image fallback and responsive theme |
 | `himalayaiq/ui.py` | Reusable views and error presentation |
 | `models.py` | Trek, preferences and recommendation dataclasses |
 | `validation.py` | Preference, seed and elevation validation |
@@ -114,8 +114,37 @@ If weather fails, check internet access and retry; offline features still work. 
 
 ## Scope and remaining limitations
 
-This is a reviewable local final-development build, not a booking service. Prices are approximate single-operator references; no live quotation or group-size pricing engine is included. Landmark charts are not GPS route profiles. Weather remains settlement-level. Budgets require user estimates. Full assistive-technology and real-device testing remains broader than the automated suite. Favorites are device-local.
+This is a reviewable local final-development build, not a booking service. Prices are approximate single-operator references; no live quotation or group-size pricing engine is included. Landmark charts are not GPS route profiles. Weather remains settlement-level. Budgets require user estimates. Full assistive-technology and real-device testing remains broader than the automated suite. Favorites belong to the server installation and are shared by all its visitors, with no user isolation.
 
-Future improvements: independent route-source cross-checks, richer licensed photo choices, group-size-aware costing, more route-specific verified forecast points, and optional saved budget scenarios. No authentication, deployment, ML or itinerary generator is planned for this branch.
+Future improvements: independent route-source cross-checks, richer licensed photo choices, group-size-aware costing, more route-specific verified forecast points, and optional saved budget scenarios. No authentication, ML or itinerary generator is included. Community Cloud preparation is complete; actual deployment awaits review and merge approval.
 
 The [Deliverable 1 proposal](docs/deliverable-1-proposal.md), [Deliverable 2 status](docs/deliverable-2-status.md) and original diagrams are preserved unchanged. Academic presentation/submission materials are intentionally left to the project owner.
+
+## Streamlit Community Cloud deployment
+
+**Status:** prepared, not publicly deployed. Review the feature branch visually before approving its merge into `main`. Do not deploy the current Deliverable 2 `main` expecting this final interface.
+
+After the approved merge has been pushed:
+
+1. Sign in yourself at https://share.streamlit.io/ and connect/authorize your GitHub account if prompted.
+2. Choose **Create app**, then **Yup, I have an app**.
+3. Enter repository **aryalankit121/HimalayaIQ**, branch **main**, main file **app.py**.
+4. Request **himalayaiq** in the App URL field if available; otherwise choose an available alternative.
+5. In **Advanced settings**, select **Python 3.13** to match the tested interpreter. No secrets or API keys are needed. Save and deploy.
+6. Inspect build logs, open the resulting URL, and verify all six photos, a recommendation, comparison, budget recalculation and a live forecast. Only then describe it as publicly deployed.
+
+These steps follow the [official deployment instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy). Root `requirements.txt` contains the runtime dependencies; `requirements-dev.txt` adds pytest for local development. See [dependency guidance](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies). Do not add a second competing dependency manager or upload a local virtual environment.
+
+The entry point and configuration are at the repository root and `.streamlit/config.toml`. Images, JSON and styles resolve from Python module locations, independent of Windows drive paths. SQLite initializes automatically in the writable `data/` directory. Generated databases, virtual environments, logs and `.streamlit/secrets.toml` are ignored by Git. No credentials are required in source. Keep Streamlit's default CORS/XSRF protections enabled.
+
+**Public favorites limitation:** the existing SQLite architecture is intentionally unchanged. Every visitor to one deployment shares the same favorites and can add or remove them. Favorites are neither private nor associated with a user account. Community Cloud local storage is not durable: restarts, rebuilds or redeployments may lose favorites. The curated JSON can recreate the catalog, but it cannot restore saved favorites. Treat cloud favorites as a shared demonstration list, not permanent personal storage. This limitation is also displayed on the Favorites screen.
+
+### Verification on December 5, 2026
+
+- Baseline: 76 tests passed before visual changes. Updated suite: **81 passed**, including all original tests and additional hero, missing-photo, shared-notice and Linux case-sensitive path checks.
+- `pip check`: no broken requirements. Streamlit startup and `/_stcore/health`: HTTP 200.
+- Real Open-Meteo checks passed for all four distinct locations; Pokhara's forecast also rendered in the browser. UTC timestamps fall on December 6; the local verification date is December 5 in America/New_York.
+- Browser review covered Explore/recommendations, Favorites, Compare, Budget and Weather, including a 390-pixel mobile layout with no document horizontal overflow in the comparison view.
+- A temporary fresh source copy rendered successfully and initialized a new six-route SQLite catalog without an existing database. The local environment uses Python 3.13.7 with system packages disabled.
+- Published Linux x86-64 Python 3.13 or universal wheels were verified for each direct pinned runtime dependency. Case-sensitive asset names and tracked-file hygiene were checked. This is **not** a Linux runtime or actual Community Cloud deployment test; the cloud build and public multi-user behavior still require verification after deployment.
+- Recommendation functions, budget calculations, weather client, database/schema, curated dataset and original images are unchanged by this polish pass. Deliverable 1 and Deliverable 2 documents remain preserved.

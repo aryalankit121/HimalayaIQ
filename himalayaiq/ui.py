@@ -31,7 +31,7 @@ def photo(trek, credits, hero=False):
     data = base64.b64encode(path.read_bytes()).decode("ascii")
     height = 320 if hero else 220
     st.html(f'<img src="data:image/jpeg;base64,{data}" alt="{escape(credit["caption"])}" '
-            f'style="width:100%;height:{height}px;object-fit:cover;border-radius:14px">')
+            f'class="trek-photo" style="--photo-height:{height}px">')
     st.caption(credit["caption"])
     st.markdown(f'<small>Photo: {escape(credit["author"])} · '
                 f'<a href="{escape(credit["source_url"])}">Wikimedia Commons</a> · '
@@ -92,12 +92,14 @@ def trek_card(trek, credits, saved, key, result=None):
                     hide_index=True, width="stretch")
         favorite_button(trek, saved, key)
         with st.expander("Explore route · elevations & sources"):
+            photo(trek, credits, hero=True)
             route_details(trek)
 
 
 def explore(treks, credits, saved):
     left, right = st.columns([1, 2.4], gap="large")
     with left:
+        st.caption("YOUR JOURNEY STARTS HERE")
         st.subheader("Find your trail")
         with st.form("preferences"):
             days = st.number_input("Available days in Nepal", 1, 60, initial_value("days",14), key="days", help=DURATION_NOTE)
@@ -150,14 +152,14 @@ def explore(treks, credits, saved):
 
 def favorites_view(treks, credits, saved):
     st.subheader("Keep the journeys that stay with you")
-    st.caption("Saved on this computer in SQLite. Shared by anyone using this local app; no account or cloud sync.")
+    st.caption("Favorites use this app’s shared SQLite database. Everyone using the same deployment can view, add or remove them. Cloud restarts or redeployments may erase them; favorites are not private or backed up.")
     selected = [t for t in treks if t.id in saved]
     if not selected:
         st.info("No favorites yet. Save a trek from Explore to build your shortlist.")
-    columns = st.columns(3)
-    for index,trek in enumerate(selected):
-        with columns[index % 3]:
-            trek_card(trek,credits,saved,"favorite_"+trek.id)
+    for start in range(0, len(selected), 3):
+        for column, trek in zip(st.columns(3), selected[start:start + 3]):
+            with column:
+                trek_card(trek,credits,saved,"favorite_"+trek.id)
     unavailable = set(saved) - {t.id for t in treks}
     for trek_id in sorted(unavailable):
         st.warning(f"Saved route currently unavailable: {trek_id}. Your saved record has been retained.")

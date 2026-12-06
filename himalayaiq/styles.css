@@ -1,0 +1,43 @@
+/* Himalayan blue, crimson, forest turquoise and warm gold. No remote fonts. */
+.block-container {max-width:1440px;padding-top:4.5rem;padding-bottom:2rem;}
+.hero {position:relative;isolation:isolate;overflow:hidden;border-radius:22px;
+    background:#102e40;color:#fff;margin-bottom:1.4rem;min-height:350px;
+    border-bottom:4px solid #b93149;box-shadow:0 12px 32px #102e4014;}
+.hero-photo {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:-3;}
+.hero-shade {position:absolute;inset:0;z-index:-2;
+    background:linear-gradient(90deg,rgba(9,30,46,.97),rgba(9,30,46,.85) 42%,rgba(9,30,46,.18));}
+.hero-copy {position:relative;padding:2.6rem 2.8rem 3.4rem;max-width:760px;}
+.hero h1 {color:#fff;font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.045em;margin:0;padding:.4rem 0;line-height:1.15;}
+.hero .nepali {display:block;font-size:1.15rem;letter-spacing:.03em;font-weight:400;
+    color:#f3d79c;margin-top:.7rem;line-height:1.8;font-family:"Nirmala UI","Noto Sans Devanagari",sans-serif;}
+.hero p {color:#edf4f6;max-width:520px;font-size:1rem;line-height:1.7;margin:.5rem 0;}
+.hero p.hero-tagline {font-size:1.3rem;font-weight:600;color:#fff;}
+.eyebrow {letter-spacing:.13em;font-size:.73rem;font-weight:700;color:#aae5d6;line-height:1.7;}
+.hero-tags {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem;}
+.hero-tags span {border:1px solid #ffffff55;border-radius:999px;padding:.25rem .7rem;font-size:.74rem;background:#102e4066;}
+.hero-credit {position:relative;background:#0a2437;padding:.55rem 1.2rem;font-size:.7rem;color:#e4ecf0;line-height:1.6;}
+.hero-credit a {color:#f3d79c;text-underline-offset:3px;}
+.trek-photo {display:block;width:100%;height:var(--photo-height);object-fit:cover;border-radius:12px;}
+/* Detail views show the complete original composition instead of a card crop. */
+[data-testid="stExpander"] .trek-photo {height:auto;max-height:420px;object-fit:contain;background:#e8eff2;}
+[data-testid="stVerticalBlockBorderWrapper"] {border-radius:16px;}
+[data-testid="stForm"] {background:#fff;border-top:3px solid #137b76;border-radius:16px;}
+[data-testid="stMetric"] {background:#e8f2f1;border-radius:12px;padding:.8rem 1rem;border-left:3px solid #137b76;}
+[data-testid="stRadio"] [role="radiogroup"] {gap:.6rem;flex-wrap:wrap;padding:.3rem 0 .8rem;}
+[data-testid="stRadio"] label {background:#fff;border:1px solid #ccd9df;border-radius:999px;padding:.45rem 1rem;}
+[data-testid="stRadio"] label:has(input:checked) {background:#e3f1ef;border-color:#137b76;}
+button {text-underline-offset:3px;}
+a:focus-visible, button:focus-visible {outline:3px solid #ae6a1b;outline-offset:3px;}
+h2,h3 {letter-spacing:-.02em;}
+small {font-size:.8rem;color:#334e5b;} small a {color:#126b64;}
+@media(max-width:700px){
+    .block-container {padding:4.5rem 1rem 1rem;}
+    .hero {border-radius:16px;min-height:0;}
+    .hero-copy {padding:1.7rem 1.3rem 2rem;}
+    .hero-shade {background:linear-gradient(90deg,rgba(9,30,46,.95),rgba(9,30,46,.72));}
+    .hero h1 {font-size:2.8rem;}
+    .hero-tags {gap:.4rem;}
+    .hero-credit {padding:.6rem 1rem;}
+    [data-testid="stRadio"] label {padding:.35rem .65rem;}
+    .trek-photo {height:auto;aspect-ratio:16/10;}
+}

@@ -116,3 +116,16 @@ def test_cleared_numeric_input_has_readable_validation():
     submit(app)
     assert not app.exception
     assert any('Available days' in e.value for e in app.error)
+
+
+def test_missing_photos_leave_navigation_and_results_usable(monkeypatch):
+    from himalayaiq import presentation
+    monkeypatch.setattr(ui, 'photo_path', lambda *args: None)
+    monkeypatch.setattr(presentation, 'photo_path', lambda *args: None)
+    app = app_test()
+    assert any('Photo unavailable' in item.value for item in app.info)
+    submit(app)
+    assert len(app.metric) == 5
+    app.radio(key='navigation').set_value('Favorites').run()
+    assert any('shared SQLite' in item.value and 'not private' in item.value for item in app.caption)
+    assert not app.exception
