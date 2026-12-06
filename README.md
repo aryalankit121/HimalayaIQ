@@ -1,6 +1,8 @@
 # HimalayaIQ — Smart Nepal Trek Finder
 
-A local Python/Streamlit application for exploring Nepal's trekking routes, comparing preference compatibility, saving favorites and planning approximate costs. The approved final application is on `main`. The `feature/final-development` branch and separate `HimalayaIQ-Final` worktree remain available as a backup. Deliverable 2 is preserved in Git history at `79c0344` and in `docs/deliverable-2-status.md`.
+**[Open the public HimalayaIQ application](https://himalayaiq.streamlit.app/)**
+
+A Python/Streamlit application, available online through Streamlit Community Cloud or runnable locally, for exploring Nepal's trekking routes, comparing preference compatibility, saving favorites and planning approximate costs. The approved final application is on `main`. The `feature/final-development` branch and separate `HimalayaIQ-Final` worktree remain available as a backup. Deliverable 2 is preserved in Git history at `79c0344` and in `docs/deliverable-2-status.md`.
 
 ## Run on Windows
 
@@ -17,7 +19,7 @@ Open the printed local URL, normally http://localhost:8501. No activation, execu
 ## Features
 
 - **Explore:** six sourced itineraries; preference questionnaire; ranked cards with factor-level explanations and independent experience warnings.
-- **Favorites:** add, view and remove favorites, persisted in local SQLite across sessions.
+- **Favorites:** add, view and remove favorites in the installation’s shared SQLite database; local persistence depends on retaining the database file, and cloud persistence is not guaranteed.
 - **Compare:** choose up to four routes; photographs, region, duration, costs, difficulty, experience, altitude and interests; CSV export.
 - **Budget:** editable package price, daily extras, flights, visa, insurance, equipment, tips, extra nights, contingency and party size; category breakdown and CSV export.
 - **Weather:** live three-day forecasts at verified settlement locations, clear location context, missing-value handling and errors that do not disable recommendations.
@@ -73,7 +75,7 @@ Images are stored in `assets/treks/`. [Image credits](assets/image-credits.json)
 
 ## SQLite and modules
 
-The app initializes `data/himalayaiq.sqlite3` automatically; the data folder must be writable. JSON is the curated catalog's source of truth. Seed hashes trigger transactional refreshes of the `treks` cache. The additive `favorites(trek_id, saved_at)` table is independent and never cleared by catalog refresh. Unavailable saved route IDs remain visible for explicit removal. Favorites are shared by users of this local installation; there is no authentication or cloud synchronization. Back up the database file while the app is stopped to preserve favorites. Do not delete it to reset the catalog.
+The app initializes `data/himalayaiq.sqlite3` automatically; the data folder must be writable. JSON is the curated catalog's source of truth. Seed hashes trigger transactional refreshes of the `treks` cache. The additive `favorites(trek_id, saved_at)` table is independent and never cleared by catalog refresh. Unavailable saved route IDs remain visible for explicit removal. Favorites are shared by everyone using the same installation, including visitors to the public deployment; there is no authentication, per-user isolation or synchronization between local and hosted installations. For local backups, copy the database file while the app is stopped to preserve favorites. Do not delete it to reset the catalog.
 
 | Module | Responsibility |
 |---|---|
@@ -106,9 +108,11 @@ Coordinates were verified through Open-Meteo/GeoNames: Dhunche in Rasuwa (Langta
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-Pytest uses isolated databases for favorite/UI tests and synthetic weather fixtures only inside tests. Coverage includes original three-route regressions, six-route profiles, scoring boundaries, ties, monotonicity, large custom weights, validation, SQLite refresh/persistence, images, budgets, navigation and weather failures. The live script makes real requests for each unique location and exits nonzero on failure. Actual results and remaining limitations are recorded in [technical development status](docs/final-development-status.md).
+Pytest uses isolated databases for favorite/UI tests and synthetic weather fixtures only inside tests. Coverage includes original three-route regressions, six-route profiles, scoring boundaries, ties, monotonicity, large custom weights, validation, SQLite refresh/persistence, images, budgets, navigation and weather failures. The live script makes real requests for each unique location and exits nonzero on failure. The [archived technical development status](docs/final-development-status.md) records the earlier baseline; the dated verification sections below record subsequent local checks. These local automated results do not establish hosted end-to-end functionality.
 
-Verified November 20, 2026: **76 tests passed** in a newly installed environment with system packages disabled; `pip check` passed; Streamlit launched and its health endpoint returned HTTP 200. Four real forecast-location checks passed. Desktop and 390-pixel mobile browser checks were also performed.
+Earlier development baseline, verified November 20, 2026: **76 tests passed** in a newly installed environment with system packages disabled; `pip check` passed; Streamlit launched and its health endpoint returned HTTP 200. Four real forecast-location checks passed. Desktop and 390-pixel mobile browser checks were also performed.
+
+The polished application subsequently passed **81 tests**; main-branch release verification recorded **81 passed in 22.30 seconds** on December 5, 2026. These are separate historical runs, not conflicting counts. The documentation-maintenance rerun is recorded below.
 
 If weather fails, check internet access and retry; offline features still work. For database errors, check write permissions and close other processes holding locks. For a missing image, the app shows a route-specific placeholder. Reinstall dependencies if Streamlit cannot import. Use a different `--server.port` if the default port is occupied.
 
@@ -116,20 +120,26 @@ If weather fails, check internet access and retry; offline features still work. 
 
 This is the approved final application, not a booking service. Prices are approximate single-operator references; no live quotation or group-size pricing engine is included. Landmark charts are not GPS route profiles. Weather remains settlement-level. Budgets require user estimates. Full assistive-technology and real-device testing remains broader than the automated suite. Favorites belong to the server installation and are shared by all its visitors, with no user isolation.
 
-Future improvements: independent route-source cross-checks, richer licensed photo choices, group-size-aware costing, more route-specific verified forecast points, and optional saved budget scenarios. No authentication, ML or itinerary generator is included. Community Cloud preparation is complete; actual deployment is the next step and has not yet been verified.
+Future improvements: independent route-source cross-checks, richer licensed photo choices, group-size-aware costing, more route-specific verified forecast points, and optional saved budget scenarios. No authentication, ML or itinerary generator is included. The project owner reports successful publication on Streamlit Community Cloud. Public URL reachability and local test evidence are distinguished below; a full hosted interaction audit has not been performed during this documentation cleanup.
 
-The [Deliverable 1 proposal](docs/deliverable-1-proposal.md), [Deliverable 2 status](docs/deliverable-2-status.md) and original diagrams are preserved unchanged. Academic presentation/submission materials are intentionally left to the project owner.
+## Archived milestone records
+
+The [Deliverable 1 proposal](docs/deliverable-1-proposal.md), [Deliverable 2 status](docs/deliverable-2-status.md), and [final development status](docs/final-development-status.md) are archived milestone records. Their descriptions of incomplete features, uncommitted work, branch state and test results describe the time each record was written, not the current release. They remain unchanged, together with the original screenshots and diagrams.
+
+`main` now contains the final application. The original Deliverable 2 prototype remains accessible in [Git history at 79c0344](https://github.com/aryalankit121/HimalayaIQ/tree/79c0344929c66096d0af9b47b0698a1235ee819c). The development branch and its separate local worktree are retained. Academic presentation/submission materials are left to the project owner.
 
 ## Streamlit Community Cloud deployment
 
-**Status:** approved final application on `main`, prepared for Community Cloud but not publicly deployed. The visual review is complete and the approved application was integrated by fast-forward, preserving commit history.
+**Status:** the project owner reports that the final application is publicly hosted at [himalayaiq.streamlit.app](https://himalayaiq.streamlit.app/). The approved application is on `main`, integrated by fast-forward with commit history preserved. A direct HTTP check during this cleanup returned HTTP 200 and the Streamlit HTML shell; this verifies reachability, not successful execution of every hosted feature. The web research tool could not open the URL. No independent hosted UI, weather or multi-user persistence test is claimed.
 
-To deploy the final `main` branch:
+### Deploy your own copy
+
+The existing public application is already published. To deploy a separate copy:
 
 1. Sign in yourself at https://share.streamlit.io/ and connect/authorize your GitHub account if prompted.
 2. Choose **Create app**, then **Yup, I have an app**.
-3. Enter repository **aryalankit121/HimalayaIQ**, branch **main**, main file **app.py**.
-4. Request **himalayaiq** in the App URL field if available; otherwise choose an available alternative.
+3. Select your fork/copy of **aryalankit121/HimalayaIQ**, branch **main**, main file **app.py** (the project owner’s deployment uses the original repository).
+4. Choose an available App URL for your copy. **himalayaiq** is used by the published project.
 5. In **Advanced settings**, select **Python 3.13** to match the tested interpreter. No secrets or API keys are needed. Save and deploy.
 6. Inspect build logs, open the resulting URL, and verify all six photos, a recommendation, comparison, budget recalculation and a live forecast. Only then describe it as publicly deployed.
 
@@ -139,18 +149,24 @@ The entry point and configuration are at the repository root and `.streamlit/con
 
 **Public favorites limitation:** the existing SQLite architecture is intentionally unchanged. Every visitor to one deployment shares the same favorites and can add or remove them. Favorites are neither private nor associated with a user account. Community Cloud local storage is not durable: restarts, rebuilds or redeployments may lose favorites. The curated JSON can recreate the catalog, but it cannot restore saved favorites. Treat cloud favorites as a shared demonstration list, not permanent personal storage. This limitation is also displayed on the Favorites screen.
 
-### Verification on December 5, 2026
+### Historical local polished-build verification — December 5, 2026
 
 - Baseline: 76 tests passed before visual changes. Updated suite: **81 passed**, including all original tests and additional hero, missing-photo, shared-notice and Linux case-sensitive path checks.
 - `pip check`: no broken requirements. Streamlit startup and `/_stcore/health`: HTTP 200.
 - Real Open-Meteo checks passed for all four distinct locations; Pokhara's forecast also rendered in the browser. UTC timestamps fall on December 6; the local verification date is December 5 in America/New_York.
 - Browser review covered Explore/recommendations, Favorites, Compare, Budget and Weather, including a 390-pixel mobile layout with no document horizontal overflow in the comparison view.
 - A temporary fresh source copy rendered successfully and initialized a new six-route SQLite catalog without an existing database. The local environment uses Python 3.13.7 with system packages disabled.
-- Published Linux x86-64 Python 3.13 or universal wheels were verified for each direct pinned runtime dependency. Case-sensitive asset names and tracked-file hygiene were checked. This is **not** a Linux runtime or actual Community Cloud deployment test; the cloud build and public multi-user behavior still require verification after deployment.
+- Published Linux x86-64 Python 3.13 or universal wheels were verified for each direct pinned runtime dependency. Case-sensitive asset names and tracked-file hygiene were checked. This historical check was **not** a Linux runtime or actual Community Cloud deployment test. The subsequent publication is owner-reported; it does not turn those local checks into hosted test evidence.
 - Recommendation functions, budget calculations, weather client, database/schema, curated dataset and original images are unchanged by this polish pass. Deliverable 1 and Deliverable 2 documents remain preserved.
 
-### Main-branch release verification — December 5, 2026
+### Historical main-branch release verification — December 5, 2026
 
 `main` was fast-forwarded from Deliverable 2 (`79c0344`) to the visually approved application (`0aeb3ad`), followed by a README-only release-status update. No application logic changed during finalization. Both historical deliverable documents remain byte-for-byte unchanged, and the development branch/worktree are retained.
 
-Dependencies were synchronized in the original `HimalayaIQ` worktree. The complete suite passed again: **81 passed in 22.30 seconds**, using Python 3.13.7 in `.venv-verify` with system packages disabled. `pip check` reported no broken requirements. The application launched from the main worktree using `.venv`; both `/` and `/_stcore/health` returned HTTP 200. Streamlit AppTest coverage in the full suite verified application execution and interactions. Public deployment remains unverified; the earlier live-weather and browser results above were not re-run during this Git finalization.
+Dependencies were synchronized in the original `HimalayaIQ` worktree. The complete suite passed again: **81 passed in 22.30 seconds**, using Python 3.13.7 in `.venv-verify` with system packages disabled. `pip check` reported no broken requirements. The application launched from the main worktree using `.venv`; both `/` and `/_stcore/health` returned HTTP 200. Streamlit AppTest coverage in the full suite verified application execution and interactions. At that release-verification stage, public deployment had not been independently verified; the earlier live-weather and browser results above were not re-run during that Git finalization. See the current deployment status above for the later owner-reported publication.
+
+### Documentation-maintenance verification — December 5, 2026
+
+- Re-ran `.\.venv-verify\Scripts\python.exe -m pytest -q` in the original `HimalayaIQ` worktree: **81 passed in 33.40 seconds** (Python 3.13.7; system packages disabled). This is a new local run, separate from the 22.30-second release verification above.
+- A read-only request to `https://himalayaiq.streamlit.app/` returned **HTTP 200**, with the same final URL and a Streamlit HTML shell. The web research tool could not access the page. Hosted interactions, deployment logs, the deployed commit and public multi-user behavior were not independently inspected.
+- Only the main README was updated. Historical milestone files, application source, assets, dataset, configuration and tests were preserved. README relative links and Markdown structure were checked.
