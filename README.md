@@ -45,20 +45,25 @@ The interface uses Himalayan photographs and a Nepal-inspired design, including 
 ### Application pipeline
 
 ```mermaid
+
 flowchart TD
-    A[User selects trekking preferences] --> B[Streamlit interface]
-    B --> C[Python input validation]
+    A[User preferences] --> B[Streamlit interface]
+    B --> C[Python validation]
     C --> D[Recommendation engine]
     E[Curated treks.json] --> F[(SQLite trek catalog)]
     F --> D
-    D --> G[Ranked routes, scores, explanations]
-    B --> H[Budget calculator and comparisons]
-    H --> G
-    B --> I[Favorites: add / view / remove]
-    I <--> F
-    B --> J[Weather service]
-    J <--> K[Open-Meteo API]
-    J --> L[Three-day regional forecast]
+    D --> G[Ranked treks and explanations]
+
+    B --> H[Comparison and budget modules]
+    F --> H
+    H --> I[Comparisons and cost estimates]
+
+    B --> J[Favorites operations]
+    J <--> K[(SQLite favorites table)]
+
+    B --> L[Weather module]
+    L <--> M[Open-Meteo API]
+    L --> N[Three-day regional forecasts]
 ```
 
 The code is separated into reusable modules under `himalayaiq/`. For example, `recommender.py` handles ranking, `validation.py` checks inputs, `database.py` manages the catalog, `favorites.py` handles saved treks, `budget.py` calculates costs, and `weather.py` processes API responses. The Streamlit interface is primarily in `app.py` and `himalayaiq/ui.py`.
